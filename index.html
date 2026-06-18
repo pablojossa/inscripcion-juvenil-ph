@@ -569,7 +569,20 @@
     return `${d}/${m}/${y}`;
   }
 
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyV1tC9UJb0ZJKTeVd3LPXip15ejyLKpA_BdoPZePM1SRaJgX9Dw1pUoagMCAgqkJzn7Q/exec';
+
   function buildSuccess(categoria) {
+    // Enviar datos al Google Sheet
+    const nombre2   = document.getElementById('nombre').value.trim();
+    const apellido2 = document.getElementById('apellido').value.trim();
+    const tipoDoc2  = document.getElementById('tipoDoc').value;
+    const doc2      = document.getElementById('documento').value.trim();
+    const nacStr2   = document.getElementById('nacimiento').value;
+    const contacto2 = document.getElementById('contacto').value.trim();
+    const correo2   = document.getElementById('correo').value.trim();
+    const ciudad2   = document.getElementById('ciudad').value.trim();
+    const edad2     = calcEdad(nacStr2);
+    fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'application/json'}, body: JSON.stringify({categoria, nombre:nombre2, apellido:apellido2, tipoDoc:tipoDoc2, documento:doc2, nacimiento:nacStr2, edad:edad2, contacto:contacto2, correo:correo2, ciudad:ciudad2}) }).catch(()=>{});
     const nombre   = document.getElementById('nombre').value.trim();
     const apellido = document.getElementById('apellido').value.trim();
     const tipoDoc  = document.getElementById('tipoDoc').value;
